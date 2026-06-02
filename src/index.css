@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Archivo", system-ui, sans-serif;   /* headings use a bold athletic sans */
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  background-color: #F4F6F8; /* clean light steel-white */
+  color: #1A2230;            /* deep slate ink */
+  font-family: var(--font-sans);
+}
+
+/* Subtle clean dotted grid for the athletic light theme */
+.bg-cloud-dots {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.06) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+}
+
+/* "cafe-paper" reused as a clean light panel texture */
+.cafe-paper {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(rgba(37, 99, 235, 0.04) 0.8px, transparent 0.8px),
+    radial-gradient(rgba(37, 99, 235, 0.04) 0.8px, #FFFFFF 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+/* Accent strip (was gold tape) -> clean electric-blue underline bar */
+.tape-strip {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.08) 0%, rgba(37, 99, 235, 0.2) 50%, rgba(37, 99, 235, 0.08) 100%);
+  backdrop-filter: blur(6px);
+  border-left: 2px solid rgba(37, 99, 235, 0.5);
+  border-right: 2px solid rgba(37, 99, 235, 0.5);
+  transform: none;
+  box-shadow: 0 1px 6px rgba(37, 99, 235, 0.06);
+}
+
+/* Clean modern shadows */
+.shadow-scrapbook {
+  box-shadow: 0 8px 24px -8px rgba(26, 34, 48, 0.14), 0 1px 3px rgba(26, 34, 48, 0.06);
+}
+.shadow-polaroid {
+  box-shadow: 0 16px 40px -16px rgba(26, 34, 48, 0.22);
+}
+
+/* Accent trim border (was gold) -> crisp steel/blue */
+.gold-trim {
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  position: relative;
+}
+.gold-trim::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(37, 99, 235, 0.08);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Clean blue scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #E4E8EE; }
+::-webkit-scrollbar-thumb { background: #2563EB; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #1D4ED8; }
+
+/* Lift on hover */
+.bouncy-hover { transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.bouncy-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 50px -20px rgba(37, 99, 235, 0.25);
+}
+
+/* keep the cookie shake keyframe so nothing referencing it breaks */
+@keyframes shakeCookie {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.04) rotate(-3deg); }
+  75% { transform: scale(1.04) rotate(3deg); }
+}
+.cookie-hover-shake:hover { animation: shakeCookie 0.8s infinite ease-in-out; }

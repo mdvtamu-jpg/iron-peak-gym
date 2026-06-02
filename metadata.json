@@ -1,0 +1,6 @@
+{
+  "name": "The Gilded Saffron - Royal Indian Bistro",
+  "description": "A magnificent, dark-themed gold-accented QR table-side dining menu ledger and guest chronicle journal for a high-end royal Indian bistro, featuring wood-fired kebabs, slow-dum saffron biryanis, signature elixirs, and real-time review chronicles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

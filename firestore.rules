@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    function isValidStats(data) {
+      return (!('likesCount' in data) || data.likesCount is number)
+          && (!('commentCount' in data) || data.commentCount is number);
+    }
+    match /gym_program_stats/{dishId} {
+      allow read: if true;
+      allow write: if isValidId(dishId) && isValidStats(incoming());
+    }
+
+    match /gym_programs_reviews/{dishId}/comments/{commentId} {
+      allow read: if true;
+      allow create: if isValidId(dishId) && isValidId(commentId)
+        && incoming().text is string && incoming().text.size() > 0 && incoming().text.size() <= 1000
+        && incoming().authorName is string && incoming().authorName.size() <= 100;
+      allow update: if isValidId(dishId) && isValidId(commentId)
+        && incoming().text is string && incoming().text.size() > 0 && incoming().text.size() <= 1000;
+      allow delete: if isValidId(dishId) && isValidId(commentId);
+    }
+
+    function isValidMemory(data) {
+      return data.guestName is string && data.guestName.size() > 0 && data.guestName.size() <= 100
+        && data.caption is string && data.caption.size() > 0 && data.caption.size() <= 500
+        && data.imageUrl is string && data.imageUrl.size() > 0 && data.imageUrl.size() <= 1500000;
+    }
+    match /gym_member_wall/{memoryId} {
+      allow read: if true;
+      allow create: if isValidId(memoryId) && isValidMemory(incoming());
+      allow update: if isValidId(memoryId);
+      allow delete: if isValidId(memoryId);
+    }
+
+    match /gym_programs/{itemId} {
+      allow read: if true;
+      allow create, update: if isValidId(itemId)
+        && incoming().name is string && incoming().name.size() <= 300
+        && (!('image' in incoming()) || (incoming().image is string && incoming().image.size() <= 1500000));
+      allow delete: if isValidId(itemId);
+    }
+
+    match /gym_categories/{catId} {
+      allow read: if true;
+      allow create, update: if isValidId(catId)
+        && (!('label' in incoming()) || (incoming().label is string && incoming().label.size() <= 200));
+      allow delete: if isValidId(catId);
+    }
+
+    match /gym_tags/{tagId} {
+      allow read: if true;
+      allow create, update: if isValidId(tagId);
+      allow delete: if isValidId(tagId);
+    }
+
+    match /gym_config/{configId} {
+      allow read: if true;
+      allow write: if isValidId(configId);
+    }
+
+    match /gym_admin_sessions/{token} {
+      allow read: if false;
+      allow create, update, delete: if isValidId(token);
+    }
+  }
+}
